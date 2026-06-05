@@ -94,17 +94,6 @@ func przypisz_typy_pol():
 			elif los < 6: typy_pol[i] = 6   # WYDARZENIE_LOSOWE
 
 func rysuj_plansze():
-	const KOLORY = [
-		Color(0.76, 0.76, 0.76),   # 0 ZWYKLY
-		Color(0.85, 0.27, 0.27),   # 1 PRZECIWNIK
-		Color(0.65, 0.07, 0.07),   # 2 ELITARNY
-		Color(0.40, 0.00, 0.40),   # 3 BOSS
-		Color(0.20, 0.70, 0.30),   # 4 CHECKPOINT
-		Color(0.95, 0.80, 0.10),   # 5 SPRZEDAWCA
-		Color(0.20, 0.50, 0.90),   # 6 WYDARZENIE
-		Color(0.30, 0.90, 0.90),   # 7 START
-		Color(0.10, 0.10, 0.10),   # 8 MORDOR
-	]
 	const NAZWY = ["","Wróg","Elita","Boss","Checkpoint","Sklep","Zdarzenie","Start","Mordor"]
 
 	for i in range(sciezka.size()):
@@ -121,10 +110,11 @@ func rysuj_plansze():
 								  sciezka[i+1].y*(ROZMIAR_POLA+ODSTEP)) + off)
 			add_child(lin)
 
-		var pole = ColorRect.new()
+		var pole = TextureRect.new()
 		pole.size = Vector2(ROZMIAR_POLA, ROZMIAR_POLA)
 		pole.position = pp
-		pole.color = KOLORY[typy_pol[i]]
+		pole.texture = load("res://textures/pole_%d.png" % typy_pol[i])
+		pole.stretch_mode = TextureRect.STRETCH_SCALE
 		pole.name = "Pole_%d" % i
 		add_child(pole)
 
