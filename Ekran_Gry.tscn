@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://drmcoh67uwuua"]
+
+[ext_resource type="Script" uid="uid://bp6g13ff67gq1" path="res://ekran_gry.gd" id="1_gtg8d"]
+[ext_resource type="PackedScene" uid="uid://cu5vnts4hmu77" path="res://Walka.tscn" id="2_smljk"]
+[ext_resource type="Script" uid="uid://b0i204i3ttt6i" path="res://ekwipunek.gd" id="3_r28so"]
+[ext_resource type="Script" uid="uid://2i57vjd5g3tn" path="res://wydarzenia.gd" id="4_xke11"]
+[ext_resource type="PackedScene" uid="uid://dd0iw70xgkbnp" path="res://Sprzedawca.tscn" id="5_end1f"]
+[ext_resource type="Script" uid="uid://drge0p47wt6rl" path="res://sprzedawca.gd" id="6_7dsca"]
+
+[node name="EkranGry" type="Node2D" unique_id=1043742814]
+script = ExtResource("1_gtg8d")
+
+[node name="Button" type="Button" parent="." unique_id=1459881117]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 1569.0
+offset_top = 16.0
+offset_right = 1664.0
+offset_bottom = 47.0
+grow_vertical = 2
+text = "Wyjdz z gry"
+
+[node name="Walka" parent="." unique_id=1942667129 instance=ExtResource("2_smljk")]
+
+[node name="Ekwipunek" type="Control" parent="." unique_id=1094628198]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_r28so")
+
+[node name="Wydarzenia" type="Control" parent="." unique_id=813448960]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_xke11")
+
+[node name="Sprzedawca" parent="." unique_id=2137239214 instance=ExtResource("5_end1f")]
+script = ExtResource("6_7dsca")
+
+[connection signal="pressed" from="Button" to="." method="wyjdz"]
