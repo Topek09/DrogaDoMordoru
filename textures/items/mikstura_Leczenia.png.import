@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c70lipgwis04g"
-path="res://.godot/imported/mikstura_Leczenia.png-46ce40033a3400e8039981041cb237e1.ctex"
+uid="uid://dueil0ecb025y"
+path="res://.godot/imported/Mikstura_Leczenia.png-f1f37d4c7bc2ee106cf93df62175d7ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/items/mikstura_Leczenia.png"
-dest_files=["res://.godot/imported/mikstura_Leczenia.png-46ce40033a3400e8039981041cb237e1.ctex"]
+source_file="res://textures/items/Mikstura_Leczenia.png"
+dest_files=["res://.godot/imported/Mikstura_Leczenia.png-f1f37d4c7bc2ee106cf93df62175d7ba.ctex"]
 
 [params]
 
