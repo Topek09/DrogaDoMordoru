@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxri1vk6btovv"
-path="res://.godot/imported/Baggins.png-40f2fdac4079d1c565ec8b05d6ba9266.ctex"
+uid="uid://no2mitjkpavk"
+path="res://.godot/imported/pionek_Mag.png-19f17c566c68a45e3a0d9cafc89bf981.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Baggins.png"
-dest_files=["res://.godot/imported/Baggins.png-40f2fdac4079d1c565ec8b05d6ba9266.ctex"]
+source_file="res://textures/pionek_Mag.png"
+dest_files=["res://.godot/imported/pionek_Mag.png-19f17c566c68a45e3a0d9cafc89bf981.ctex"]
 
 [params]
 

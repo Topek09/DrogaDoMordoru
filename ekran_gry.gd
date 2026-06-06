@@ -16,7 +16,7 @@ var sciezka: Array = []          # Vector2 — pozycje pól (z board.gd)
 var typy_pol: Array = []         # TypPola — typy pól (z board.gd)
 var system_walki: Node
 var pozycja_gracza: int = 0      # indeks w sciezka[]
-var pionek: ColorRect            # wizualny pionek
+var pionek: TextureRect            # wizualny pionek
 var monety: int = 20
 var tura: int = 1
 var postac: Dictionary = {}
@@ -183,10 +183,19 @@ func stworz_ui():
 # ================================================
 # PIONEK
 # ================================================
+#func stworz_pionek():
+	#pionek = ColorRect.new()
+	#pionek.size = Vector2(ROZMIAR_POLA - 10, ROZMIAR_POLA - 10)
+	#pionek.color = Color(1.0, 0.5, 0.0, 0.85)   # pomarańczowy pionek
+	#pionek.z_index = 10
+	#add_child(pionek)
+	#ustaw_pionek_na(0)
+
 func stworz_pionek():
-	pionek = ColorRect.new()
+	pionek = TextureRect.new()
 	pionek.size = Vector2(ROZMIAR_POLA - 10, ROZMIAR_POLA - 10)
-	pionek.color = Color(1.0, 0.5, 0.0, 0.85)   # pomarańczowy pionek
+	pionek.texture = load("res://textures/pionek_%s.png" % postac["rola"])
+	pionek.stretch_mode = TextureRect.STRETCH_SCALE
 	pionek.z_index = 10
 	add_child(pionek)
 	ustaw_pionek_na(0)

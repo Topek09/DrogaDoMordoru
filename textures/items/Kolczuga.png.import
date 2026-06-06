@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwrt6jdrq7yfv"
-path="res://.godot/imported/Aragorn.png-15b54de691902aefdbfe56fa3e3b0217.ctex"
+uid="uid://de4s0w7xyiydn"
+path="res://.godot/imported/Kolczuga.png-18bc7f908ecc6c9ca485709037dd82e3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Aragorn.png"
-dest_files=["res://.godot/imported/Aragorn.png-15b54de691902aefdbfe56fa3e3b0217.ctex"]
+source_file="res://textures/items/Kolczuga.png"
+dest_files=["res://.godot/imported/Kolczuga.png-18bc7f908ecc6c9ca485709037dd82e3.ctex"]
 
 [params]
 
