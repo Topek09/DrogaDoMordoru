@@ -3,19 +3,19 @@ extends Control
 
 const POSTACIE_INFO = {
 	"Frodo": {
-		"rola": "Łotr",
+		
 		"opis": "Zwinny i nieuchwytny.\n30% szansy na ominięcie walki.\nSzczęście hobbita na zdarzeniach.",
 		"hp": 80, "atak": 18, "obrona": 8, "psyche": 30,
 		"kolor": Color(0.4, 0.75, 0.2)
 	},
 	"Gandalf": {
-		"rola": "Mag",
+		
 		"opis": "Potężna magia, kruche ciało.\n+15 ataku przeciwko bossom.\nNeutralizuje negatywne zdarzenia.",
 		"hp": 70, "atak": 30, "obrona": 5, "psyche": 50,
 		"kolor": Color(0.9, 0.9, 0.3)
 	},
 	"Aragorn": {
-		"rola": "Tank",
+		
 		"opis": "Wytrzymały wojownik.\nPełna regeneracja HP na checkpointach.\nNie może zginąć od jednego ciosu.",
 		"hp": 130, "atak": 22, "obrona": 20, "psyche": 35,
 		"kolor": Color(0.6, 0.35, 0.1)
@@ -102,13 +102,7 @@ func stworz_karte(nazwa: String) -> PanelContainer:
 	label_nazwa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	pasek.add_child(label_nazwa)
 
-	# rola
-	var label_rola = Label.new()
-	label_rola.text = "[ %s ]" % info["rola"]
-	label_rola.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label_rola.modulate = info["kolor"]
-	label_rola.add_theme_font_size_override("font_size", 14)
-	vbox.add_child(label_rola)
+
 
 	# statystyki
 	var stats = Label.new()

@@ -4,8 +4,8 @@ const POSTACIE = {
 	"Frodo": {
 		"rola": "Łotr",
 		"opis": "Hobbit z Shire. Zwinny i nieuchwytny, słaby fizycznie.",
-		"hp": 80,
-		"atak": 18,
+		"hp": 100,
+		"atak": 20,
 		"obrona": 8,
 		"psyche": 30,
 		"kolor": Color(0.4, 0.75, 0.2),
@@ -16,16 +16,16 @@ const POSTACIE = {
 			"SPRZEDAWCA":          "Targowanie — 10% zniżki w sklepie",
 		},
 		"ruchy_bojowe": [
-			{"nazwa": "Ukłucie Żądłem",  "obrazenia": 22, "efekt": "krwawienie", "opis": "Zadaje krwawienie na 2 tury"},
+			{"nazwa": "Dziabnięcie",  "obrazenia": 22, "efekt": "krwawienie", "opis": "Zadaje krwawienie na 2 tury"},
 			{"nazwa": "Unik i Cios",      "obrazenia": 15, "efekt": "unik",       "opis": "25% szansy na uniknięcie następnego ataku"},
-			{"nazwa": "Zarzucenie Pierścienia", "obrazenia": 0, "efekt": "ucieczka", "opis": "50% szansy na ucieczkę z walki"},
+			{"nazwa": "Użyj Pierścienia", "obrazenia": 0, "efekt": "ucieczka", "opis": "50% szansy na ucieczkę z walki"},
 		]
 	},
 
 	"Gandalf": {
 		"rola": "Mag",
-		"opis": "Czarodziej Istari. Potężna magia, kruche ciało.",
-		"hp": 70,
+		"opis": "Czarodziej Istari.",
+		"hp": 110,
 		"atak": 30,
 		"obrona": 5,
 		"psyche": 50,
@@ -39,7 +39,7 @@ const POSTACIE = {
 		"ruchy_bojowe": [
 			{"nazwa": "Piorun Anoru",   "obrazenia": 40, "efekt": "ogłuszenie",  "opis": "Ogłusza wroga na 1 turę"},
 			{"nazwa": "Tarcza Światła", "obrazenia": 0,  "efekt": "tarcza",      "opis": "Blokuje następny atak wroga"},
-			{"nazwa": "Spalenie Cienia","obrazenia": 25, "efekt": "zatrucie",    "opis": "Zatruwa wroga na 3 tury"},
+			{"nazwa": "Jakis tam atak","obrazenia": 25, "efekt": "zatrucie",    "opis": "Zatruwa wroga na 3 tury"},
 		]
 	},
 
@@ -60,7 +60,7 @@ const POSTACIE = {
 		"ruchy_bojowe": [
 			{"nazwa": "Cios Andúrila",  "obrazenia": 28, "efekt": "krwawienie",  "opis": "Głęboka rana — krwawienie na 2 tury"},
 			{"nazwa": "Tarcza Gondoru", "obrazenia": 0,  "efekt": "tarcza",      "opis": "Redukuje obrażenia o 15 przez 2 tury"},
-			{"nazwa": "Ostatni Król",   "obrazenia": 35, "efekt": "brak",        "opis": "Potężne uderzenie, wymaga 1 tury odpoczynku"},
+			{"nazwa": "Z bażantaaaaa",   "obrazenia": 35, "efekt": "brak",        "opis": "Potężne uderzenie, wymaga 1 tury odpoczynku"},
 		]
 	}
 }

@@ -239,7 +239,7 @@ func stworz_wiersz_przedmiotu(indeks: int) -> PanelContainer:
 
 	# przycisk "Wyrzuć"
 	var btn_wyrzuc = Button.new()
-	btn_wyrzuc.text = "🗑"
+	btn_wyrzuc.text = "wyrzuć"
 	btn_wyrzuc.add_theme_font_size_override("font_size", 9)
 	btn_wyrzuc.custom_minimum_size = Vector2(28, 22)
 	btn_wyrzuc.pressed.connect(_on_wyrzuc.bind(indeks))
@@ -273,9 +273,6 @@ func _on_wyrzuc(indeks: int):
 	ekwipunek.remove_at(indeks)
 	aktualizuj_panel()
 
-# ================================================
-# PUBLICZNE FUNKCJE
-# ================================================
 func dodaj_przedmiot(nazwa: String) -> bool:
 	if ekwipunek.size() >= MAX_EKWIPUNEK:
 		return false   # pełny ekwipunek
@@ -314,7 +311,6 @@ func usun_losowy_przedmiot() -> String:
 	if ekwipunek.is_empty():
 		return ""
 	
-	# nie kradnij wyposażonych przedmiotów jeśli są inne
 	var niezalozone = []
 	for i in range(ekwipunek.size()):
 		var p = ekwipunek[i]

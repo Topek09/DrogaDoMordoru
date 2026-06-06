@@ -22,7 +22,6 @@ func losuj_oferte():
 	oferta.clear()
 	var wszystkie = []
 	# pobierz przedmioty z ekwipunek.gd
-	# zakładamy że masz dostęp przez get_node
 	var sys_ekw = get_parent().get_node_or_null("Ekwipunek")
 	if sys_ekw == null:
 		return
@@ -190,7 +189,7 @@ func _on_sprzedaj(p: Dictionary, cena: int, wiersz: HBoxContainer):
 		if sys_ekw.ekwipunek[i]["nazwa"] == p["nazwa"]:
 			sys_ekw.ekwipunek.remove_at(i)
 			if sys_ekw.wyposazony[p["typ"]] != null and \
-			   sys_ekw.wyposazony[p["typ"]]["nazwa"] == p["nazwa"]:
+				sys_ekw.wyposazony[p["typ"]]["nazwa"] == p["nazwa"]:
 				sys_ekw.wyposazony[p["typ"]] = null
 			sys_ekw.aktualizuj_panel()
 			break

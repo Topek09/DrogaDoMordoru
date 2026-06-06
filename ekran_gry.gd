@@ -58,7 +58,6 @@ func _ready():
 	system_sprzedawcy = get_node("Sprzedawca")
 	system_sprzedawcy.sprzedawca_zamkniety.connect(_on_sprzedawca_zamkniety)
 func generuj_plansze():
-	# --- skopiuj logikę z board.gd lub wywołaj skrypt planszy ---
 	sciezka.clear()
 	for wiersz in range(WIERSZE):
 		if wiersz % 2 == 0:
@@ -73,7 +72,6 @@ func generuj_plansze():
 	rysuj_plansze()
 
 func przypisz_typy_pol():
-	# (ta sama logika co wcześniej)
 	for i in range(typy_pol.size()):
 		typy_pol[i] = 0  # ZWYKLY domyślnie
 
@@ -94,7 +92,7 @@ func przypisz_typy_pol():
 			elif los < 6: typy_pol[i] = 6   # WYDARZENIE_LOSOWE
 
 func rysuj_plansze():
-	const NAZWY = ["","Wróg","Elita","Boss","Checkpoint","Sklep","Zdarzenie","Start","Mordor"]
+	const NAZWY = ["","Wróg","Elitary przeciwnik","Boss","Checkpoint","Sklep","Zdarzenie","Start","Mordor"]
 
 	for i in range(sciezka.size()):
 		var gp = sciezka[i]
@@ -170,7 +168,7 @@ func stworz_ui():
 
 	# info o polu
 	label_info = Label.new()
-	label_info.text = "Pole startowe — naciśnij przycisk aby zacząć!"
+	label_info.text = "Pole startowe, naciśnij przycisk aby zacząć!"
 	label_info.add_theme_font_size_override("font_size", 13)
 	label_info.autowrap_mode = TextServer.AUTOWRAP_WORD
 	vbox.add_child(label_info)
@@ -263,7 +261,7 @@ func aktywuj_pole(indeks: int):
 
 	match typ:
 		0:  # ZWYKLY
-			label_info.text = "Pole %d — zwykła droga. Nic się nie dzieje." % (indeks + 1)
+			label_info.text = "Pole %d — zwykła droga." % (indeks + 1)
 		1:  # PRZECIWNIK
 			var wrog = CharacterData.losuj_przeciwnika_zwyklego()
 			wrog["nazwa"] = ["Goblin","Ork"][randi() % 2]
@@ -278,7 +276,7 @@ func aktywuj_pole(indeks: int):
 
 		2:  # ELITARNY
 			var wrog = CharacterData.losuj_przeciwnika_elitarnego()
-			wrog["nazwa"] = ["Smok","Gang Orków"][randi() % 2]
+			wrog["nazwa"] = ["Smok","Grupa Orków"][randi() % 2]
 			var dane_gracza = postac.duplicate()
 			dane_gracza["hp"] = hp
 			dane_gracza["nazwa"] = postac.keys()[0]
@@ -287,7 +285,7 @@ func aktywuj_pole(indeks: int):
 			system_ekwipunku.ustaw_tryb_walki(true)
 			system_walki.rozpocznij_walke(dane_gracza, wrog, pozycja_panelu, szerokosc)
 			przycisk_kostki.disabled = true
-		3:  # BOSS
+		3:  # BOSS, miał być ale został wys=cofany z względów na elitarnych przeciwników
 			label_info.text = "👹 Pole %d — BOSS! Musisz go pokonać!" % (indeks + 1)
 		4: # CHECKPOINT
 			ostatni_checkpoint = pozycja_gracza
@@ -307,7 +305,7 @@ func aktywuj_pole(indeks: int):
 
 func aktualizuj_stats():
 	CyklDnia.aktualizuj(tura)
-	label_stats.text = "Tura: %d  %s  ❤️ %d/%d  🧠 %d/%d  💰 %d  📍 %d/150" \
+	label_stats.text = "Tura: %d  %s  HP: %d/%d  Sanity: %d/%d  Monety: %d  Pole: %d/150" \
 		% [tura, CyklDnia.pobierz_nazwe(), hp, postac["hp"],
 		   psyche, postac["psyche"], monety, pozycja_gracza + 1]
 func stworz_system_walki():
@@ -316,12 +314,12 @@ func stworz_system_walki():
 
 func _on_walka_zakonczona(wynik: String):
 	if wynik == "wygrana":
-		hp = system_walki.hp_gracz    # ← pobierz aktualne HP po walce
+		hp = system_walki.hp_gracz   
 		monety += system_walki.losuj_nagrode()
 		GameState.stat_walki += 1
 		GameState.stat_wrogowie += 1
 		GameState.stat_monety += system_walki.losuj_nagrode()
-		label_info.text = "✅ Wygrana! Monety: %d" % monety
+		label_info.text = "✅ Wygrałeś, zdobyte monety: %d" % monety
 	elif wynik == "przegrana":
 		GameState.stat_zgony += 1
 		if GameState.stat_zgony >= 3:
@@ -334,7 +332,7 @@ func _on_walka_zakonczona(wynik: String):
 			hp = max(10, system_walki.hp_gracz - 20)
 			monety = max(0, monety - 10)
 			cofnij_do_checkpointu()
-			label_info.text = "💔 Przegrana! Życia pozostałe: %d/3" % (3 - GameState.stat_zgony)
+			label_info.text = "💔 Przegrałeś, pozostałe życia: %d/3" % (3 - GameState.stat_zgony)
 	elif wynik == "ucieczka":
 		hp = system_walki.hp_gracz
 		label_info.text = "🏃 Uciekłeś z walki!"
@@ -394,7 +392,7 @@ func pokazz_popup_checkpoint():
 
 	# info o stanie gracza
 	var info = Label.new()
-	info.text = "❤️  HP: %d/%d\n🧠 Psyche: %d/%d\n💰 Monety: %d" \
+	info.text = "  HP: %d/%d\n Sanity: %d/%d\n Monety: %d" \
 		% [hp, postac["hp"], psyche, postac["psyche"], monety]
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	info.add_theme_font_size_override("font_size", 14)
@@ -403,12 +401,12 @@ func pokazz_popup_checkpoint():
 	# co zyskasz przy odpoczynku
 	var regeneracja_hp = min(30, postac["hp"] - hp)
 	var regeneracja_psyche = min(20, postac["psyche"] - psyche)
-	# Gandalf dostaje bonus do psyche
+	# Gandalf dostaje bonus do sanity
 	if GameState.wybrana_postac == "Gandalf":
 		regeneracja_psyche = min(regeneracja_psyche + 10, postac["psyche"] - psyche)
 
 	var opis_odpoczynek = Label.new()
-	opis_odpoczynek.text = "Odpoczynek daje:\n+%d HP   +%d Psyche\n(tracisz następną turę)" \
+	opis_odpoczynek.text = "Odpoczynek daje:\n+%d HP   +%d Sanity\n(tracisz następną turę)" \
 		% [regeneracja_hp, regeneracja_psyche]
 	opis_odpoczynek.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	opis_odpoczynek.add_theme_font_size_override("font_size", 12)
@@ -420,20 +418,20 @@ func pokazz_popup_checkpoint():
 	hbox.add_theme_constant_override("separation", 10)
 	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	vbox.add_child(hbox)
-
+	#guzik przejscia dalej, pominięcie odpoczynku
 	var btn_dalej = Button.new()
 	btn_dalej.text = "Idź dalej →"
 	btn_dalej.custom_minimum_size = Vector2(160, 44)
 	btn_dalej.pressed.connect(_on_checkpoint_dalej)
 	hbox.add_child(btn_dalej)
-
+	#guzik odpoczynku
 	var btn_odpoczynek = Button.new()
 	btn_odpoczynek.text = "Odpoczywaj 🏕️"
 	btn_odpoczynek.custom_minimum_size = Vector2(160, 44)
 	btn_odpoczynek.pressed.connect(_on_checkpoint_odpoczynek.bind(regeneracja_hp, regeneracja_psyche))
 	hbox.add_child(btn_odpoczynek)
 
-	# hazard (tylko na checkpoincie)
+	# hazard 
 	var btn_hazard = Button.new()
 	btn_hazard.text = "🎰 Hazard"
 	btn_hazard.custom_minimum_size = Vector2(120, 44)
@@ -443,7 +441,7 @@ func pokazz_popup_checkpoint():
 func _on_checkpoint_dalej():
 	popup_checkpoint.queue_free()
 	popup_checkpoint = null
-	label_info.text = "✅ Checkpoint %d zaliczony — idziesz dalej!" % (pozycja_gracza + 1)
+	label_info.text = "✅ Checkpoint %d zaliczony, idziesz dalej" % (pozycja_gracza + 1)
 	przycisk_kostki.disabled = false
 
 func _on_checkpoint_odpoczynek(reg_hp: int, reg_psyche: int):
@@ -507,18 +505,17 @@ func _on_wydarzenie_zakonczone(efekt: Dictionary):
 	if efekt.has("hp"):
 		hp = clamp(hp + efekt["hp"], 0, postac["hp"])
 	if efekt.has("efekt_statusu"):
-		# zapisz do GameState — przyda się przy następnej walce
 		GameState.efekty_przed_walka[efekt["efekt_statusu"]] = 2
 		label_info.text = "⚠️  Masz efekt: %s!" % efekt["efekt_statusu"]
 	if efekt.has("kradnij_przedmiot"):
 		if system_ekwipunku.ekwipunek.is_empty():
-			label_info.text = "👁️  Gollum szukał ale nic nie znalazł!"
+			label_info.text = "👁️  Gollum cb przeszukał ale nic nie znalazł!"
 		else:
 			var skradziony = system_ekwipunku.usun_losowy_przedmiot()
 			if skradziony != "":
 				label_info.text = "👁️  Gollum ukradł: %s!" % skradziony
 			else:
-				label_info.text = "👁️  Gollum szukał ale nic nie znalazł!"
+				label_info.text = "👁️  Gollum cb przeszukał ale nic nie znalazł!"
 	if efekt.has("loot"):
 		var nazwa = system_ekwipunku.losuj_loot(efekt["loot"])
 		if system_ekwipunku.dodaj_przedmiot(nazwa):
@@ -528,20 +525,9 @@ func _on_wydarzenie_zakonczone(efekt: Dictionary):
 	if efekt.has("loot_konkretny"):
 		if system_ekwipunku.dodaj_przedmiot(efekt["loot_konkretny"]):
 			label_info.text = "🎁 Otrzymałeś: %s!" % efekt["loot_konkretny"]
-	if efekt.has("odkryj_pola"):
-		odkryj_nastepne_pola(efekt["odkryj_pola"])
 
 	aktualizuj_stats()
 	przycisk_kostki.disabled = false
-
-func odkryj_nastepne_pola(ile: int):
-	const NAZWY = ["","Wróg","Elita","Boss","Checkpoint","Sklep","Zdarzenie","Start","Mordor"]
-	var tekst = "🔮 Następne pola: "
-	for i in range(1, ile + 1):
-		var idx = pozycja_gracza + i
-		if idx < sciezka.size():
-			tekst += "pole %d→%s  " % [idx + 1, NAZWY[typy_pol[idx]]]
-	label_info.text = tekst
 func wyjdz():
 	get_tree().quit()
 func _on_sprzedawca_zamkniety(nowe_monety: int):

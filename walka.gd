@@ -164,7 +164,7 @@ func tura_przeciwnika():
 	zastosuj_efekty(efekty_wroga, false)
 
 	if hp_przeciwnik <= 0:
-		dodaj_log("💀 Wróg padł od efektu statusu!")
+		dodaj_log("💀 Wróg padł")
 		await get_tree().create_timer(1.0).timeout
 		zakoncz_walke("wygrana")
 		return
@@ -204,7 +204,7 @@ func tura_przeciwnika():
 	aktualizuj_ui()
 
 	if hp_gracz <= 0:
-		dodaj_log("💔 Zostałeś pokonany! Wracasz do checkpointu...")
+		dodaj_log("Zostałeś pokonany! Wracasz do checkpointu...")
 		await get_tree().create_timer(1.2).timeout
 		zakoncz_walke("przegrana")
 		return
@@ -272,14 +272,14 @@ func dodaj_log(tekst: String):
 func aktualizuj_ui():
 	var nazwa_wroga = przeciwnik.get("nazwa", "Wróg")
 	label_przeciwnik.text = "👹 %s  [%s]" % [nazwa_wroga, przeciwnik.get("typ","?").to_upper()]
-	label_hp_przeciwnik.text = "❤️  %d / %d HP" % [max(0, hp_przeciwnik), przeciwnik["hp"]]
+	label_hp_przeciwnik.text = "Hp przeciwnika:  %d / %d HP" % [max(0, hp_przeciwnik), przeciwnik["hp"]]
 
 	var efekty_str = ""
 	for ef in efekty_gracza:
 		if efekty_gracza[ef] > 0:
 			efekty_str += " [%s:%d]" % [ef, efekty_gracza[ef]]
 
-	label_hp_gracz.text = "🧑 %s — %d HP%s" % [gracz.get("nazwa","Gracz"), max(0, hp_gracz), efekty_str]
+	label_hp_gracz.text = "🧑 Twoje HP: %d HP%s" % [max(0, hp_gracz), efekty_str]
 
 func zakoncz_walke(wynik: String):
 	walka_aktywna = false

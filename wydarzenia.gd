@@ -79,15 +79,6 @@ const WYDARZENIA = {
 		"efekt": {"hp": 15, "monety": 5},
 		"typ": "neutralne"
 	},
-	"npc_gandalf_rada": {
-		"tytul": "🔮 Wizja Gandalfa",
-		"opisy": [
-			"Przez chwilę widzisz to co przed tobą — 3 następne pola odkryte.",
-			"Jakaś moc objawia ci najbliższy fragment drogi.",
-		],
-		"efekt": {"odkryj_pola": 3},
-		"typ": "neutralne"
-	},
 	"npc_handel": {
 		"tytul": "🛒 Wędrowny kupiec",
 		"opisy": [
@@ -197,13 +188,8 @@ func pokaz_wydarzenie(klucz_wydarzenia: String, dane_gracza: Dictionary):
 	var btn = Button.new()
 	btn.text = "Rozumiem"
 	btn.custom_minimum_size = Vector2(160, 44)
-
-	# Zapewnia, że guzik zajmuje obszar i blokuje kliknięcia przechodzące "pod" niego
 	btn.mouse_filter = Control.MOUSE_FILTER_STOP 
-
-	# Zmień na SIZE_EXPAND_FILL, jeśli guzik ma być klikalny na całej szerokości
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER 
-
 	btn.pressed.connect(_on_ok.bind(w["efekt"]))
 	vbox.add_child(btn)
 
@@ -231,8 +217,6 @@ func opisz_efekt(efekt: Dictionary, gracz: Dictionary) -> String:
 		opis += "Otrzymujesz losowy przedmiot (%s)!" % efekt["loot"]
 	if efekt.has("loot_konkretny"):
 		opis += "Otrzymujesz: %s!" % efekt["loot_konkretny"]
-	if efekt.has("odkryj_pola"):
-		opis += "Odkrywasz %d następne pola!" % efekt["odkryj_pola"]
 	return opis.strip_edges()
 
 # ================================================
