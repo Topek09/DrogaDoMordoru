@@ -1,3 +1,28 @@
 [gd_scene format=3 uid="uid://1y2lv2yumkne"]
 
+[ext_resource type="Script" uid="uid://bhwpi06ckvkrp" path="res://credits.gd" id="1_ynf4x"]
+
 [node name="Credits" type="Node2D" unique_id=1491449882]
+script = ExtResource("1_ynf4x")
+
+[node name="Button" type="Button" parent="." unique_id=196012673]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 1501.0
+offset_top = 53.0
+offset_right = 1627.0
+offset_bottom = 84.0
+grow_vertical = 2
+text = "Cofnij do menu"
+
+[node name="Label" type="Label" parent="." unique_id=451838175]
+offset_left = 652.0
+offset_top = 405.0
+offset_right = 840.0
+offset_bottom = 480.0
+scale = Vector2(2.001, 2)
+text = "Kod : Filip Topczyński
+Grafika: Igor Boniecki
+Testy : Miłosz Runiewicz"
+
+[connection signal="pressed" from="Button" to="." method="_on_cofnij_pressed"]

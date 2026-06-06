@@ -13,26 +13,26 @@ script = ExtResource("1_lti8b")
 
 [node name="Button" type="Button" parent="." unique_id=837221979]
 layout_mode = 0
-offset_left = 477.0
-offset_top = 156.0
-offset_right = 684.0
-offset_bottom = 231.0
+offset_left = 737.0
+offset_top = 337.0
+offset_right = 944.0
+offset_bottom = 412.0
 text = "START"
 
 [node name="Button2" type="Button" parent="." unique_id=1931969305]
 layout_mode = 0
-offset_left = 480.0
-offset_top = 277.0
-offset_right = 685.0
-offset_bottom = 342.0
+offset_left = 737.0
+offset_top = 456.0
+offset_right = 944.0
+offset_bottom = 531.0
 text = "CREDITS"
 
 [node name="Button3" type="Button" parent="." unique_id=201400845]
 layout_mode = 0
-offset_left = 479.0
-offset_top = 410.0
-offset_right = 691.0
-offset_bottom = 480.0
+offset_left = 737.0
+offset_top = 571.0
+offset_right = 944.0
+offset_bottom = 646.0
 text = "WYJDŹ"
 
 [connection signal="pressed" from="Button" to="." method="_on_start_pressed"]
