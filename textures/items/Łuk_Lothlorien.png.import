@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxri1vk6btovv"
-path="res://.godot/imported/Baggins.png-40f2fdac4079d1c565ec8b05d6ba9266.ctex"
+uid="uid://cjmmfqg05dqqh"
+path="res://.godot/imported/Łuk_Lothlorien.png-0b3fb552dad0eccd26533de2a2570d40.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Baggins.png"
-dest_files=["res://.godot/imported/Baggins.png-40f2fdac4079d1c565ec8b05d6ba9266.ctex"]
+source_file="res://textures/items/Łuk_Lothlorien.png"
+dest_files=["res://.godot/imported/Łuk_Lothlorien.png-0b3fb552dad0eccd26533de2a2570d40.ctex"]
 
 [params]
 

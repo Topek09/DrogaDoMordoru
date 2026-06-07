@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b4ofpdfrvy6gh"]
 
+[ext_resource type="Script" uid="uid://jts4rys2a3j3" path="res://koniec_gry.gd" id="1_jwvk8"]
+
 [node name="KoniecGry" type="Control" unique_id=1009707389]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +9,4 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_jwvk8")

@@ -198,12 +198,26 @@ func stworz_wiersz_przedmiotu(indeks: int) -> PanelContainer:
 	vbox.add_theme_constant_override("separation", 2)
 	panel.add_child(vbox)
 
-	# nazwa + rzadkość
+	# nazwa + ikona
+	var hbox_nazwa = HBoxContainer.new()
+	hbox_nazwa.add_theme_constant_override("separation", 4)
+	vbox.add_child(hbox_nazwa)
+
+	var ikona = TextureRect.new()
+	ikona.custom_minimum_size = Vector2(32, 32)
+	ikona.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ikona.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var sciezka_ikony = "res://textures/items/%s.png" % p["nazwa"].replace(" ", "_")
+	if ResourceLoader.exists(sciezka_ikony):
+		ikona.texture = load(sciezka_ikony)
+	hbox_nazwa.add_child(ikona)
+
 	var nazwa = Label.new()
 	nazwa.text = p["nazwa"]
 	nazwa.add_theme_font_size_override("font_size", 11)
 	nazwa.modulate = kolor
-	vbox.add_child(nazwa)
+	nazwa.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hbox_nazwa.add_child(nazwa)
 
 	# opis
 	var opis = Label.new()

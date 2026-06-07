@@ -16,7 +16,7 @@ var sciezka: Array = []          # Vector2 — pozycje pól (z board.gd)
 var typy_pol: Array = []         # TypPola — typy pól (z board.gd)
 var system_walki: Node
 var pozycja_gracza: int = 0      # indeks w sciezka[]
-var pionek: ColorRect            # wizualny pionek
+var pionek: TextureRect            # wizualny pionek
 var monety: int = 20
 var tura: int = 1
 var postac: Dictionary = {}
@@ -48,7 +48,6 @@ func _ready():
 	system_wydarzen = get_node("Wydarzenia")
 	system_wydarzen.wydarzenie_zakonczone.connect(_on_wydarzenie_zakonczone)
 	# dodaj startowy ekwipunek
-	system_ekwipunku.dodaj_przedmiot("Mikstura Leczenia")
 	system_ekwipunku.dodaj_przedmiot("Kolczuga")
 	generuj_plansze()
 	stworz_ui()
@@ -182,20 +181,42 @@ func stworz_ui():
 # PIONEK
 # ================================================
 func stworz_pionek():
-	pionek = ColorRect.new()
+	pionek = TextureRect.new()
 	pionek.size = Vector2(ROZMIAR_POLA - 10, ROZMIAR_POLA - 10)
-	pionek.color = Color(1.0, 0.5, 0.0, 0.85)   # pomarańczowy pionek
+	pionek.texture = load("res://textures/pionek_%s.png" % postac["rola"])
+	pionek.stretch_mode = TextureRect.STRETCH_SCALE
 	pionek.z_index = 10
 	add_child(pionek)
 	ustaw_pionek_na(0)
 
 func ustaw_pionek_na(indeks: int):
 	var gp = sciezka[indeks]
-	var cel = Vector2(
+	pionek.position = Vector2(
 		gp.x * (ROZMIAR_POLA + ODSTEP) + 5,
 		gp.y * (ROZMIAR_POLA + ODSTEP) + 5
 	)
-	pionek.position = cel
+
+func animuj_skok(cel_pos: Vector2):
+	var start_pos = pionek.position
+	var czas_skoku = 0.18
+	var wysokosc_skoku = 20.0
+	
+	var tween = create_tween()
+	tween.set_parallel(true)
+	
+	# ruch poziomy/pionowy
+	tween.tween_property(pionek, "position:x", cel_pos.x, czas_skoku)\
+		.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(pionek, "position:y", cel_pos.y, czas_skoku)\
+		.set_ease(Tween.EASE_IN_OUT)
+	
+	# łuk skoku — góra potem dół
+	tween.tween_method(func(t: float):
+		var arc = sin(t * PI) * wysokosc_skoku
+		pionek.position.y = lerp(start_pos.y, cel_pos.y, t) - arc,
+		0.0, 1.0, czas_skoku)
+	
+	await tween.finished
 
 # ================================================
 # RZUT KOSTKĄ I RUCH
@@ -222,11 +243,9 @@ func przesun_krok_po_kroku(od: int, do_: int):
 		return
 
 	pozycja_gracza = od
-	ustaw_pionek_na(pozycja_gracza)
 	podswietl_pole(pozycja_gracza)
 	tura += 1
-	
-	# ← dodaj to: zalicz checkpoint przy przejeździe
+
 	if typy_pol[pozycja_gracza] == 4 and pozycja_gracza != do_:
 		ostatni_checkpoint = pozycja_gracza
 
@@ -238,9 +257,17 @@ func przesun_krok_po_kroku(od: int, do_: int):
 		get_tree().change_scene_to_file("res://KoniecGry.tscn")
 		return
 
-	await get_tree().create_timer(0.18).timeout
-	przesun_krok_po_kroku(od + 1, do_)
+	# animacja skoku do następnego pola
+	var gp = sciezka[pozycja_gracza]
+	var cel = Vector2(
+		gp.x * (ROZMIAR_POLA + ODSTEP) + 5,
+		gp.y * (ROZMIAR_POLA + ODSTEP) + 5
+	)
+	await animuj_skok(cel)
+
 	GameState.stat_pola += 1
+	przesun_krok_po_kroku(od + 1, do_)
+
 func podswietl_pole(indeks: int):
 	# resetuj poprzednie podświetlenie
 	for i in range(sciezka.size()):
