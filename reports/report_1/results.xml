@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-06-07" name="report_1" tests="51" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="test_ekran_gry" package="tests/functional" timestamp="2026-06-07T20:20:32" hostname="localhost" tests="12" failures="0" errors="0" skipped="0" flaky="0" time="0.756">
+		<testcase name="test_board_generation_creates_150_fields_start_and_mordor" classname="test_ekran_gry" time="0.117">
+		</testcase>
+		<testcase name="test_board_contains_checkpoints_and_merchants_from_rules" classname="test_ekran_gry" time="0.056">
+		</testcase>
+		<testcase name="test_board_contains_random_events_and_enemy_fields" classname="test_ekran_gry" time="0.055">
+		</testcase>
+		<testcase name="test_board_checkpoint_positions_follow_generation_rules" classname="test_ekran_gry" time="0.055">
+		</testcase>
+		<testcase name="test_checkpoint_rest_regenerates_hp_and_costs_one_turn" classname="test_ekran_gry" time="0.055">
+		</testcase>
+		<testcase name="test_checkpoint_continue_keeps_player_on_board_and_unlocks_dice" classname="test_ekran_gry" time="0.063">
+		</testcase>
+		<testcase name="test_lost_fight_returns_player_to_last_checkpoint_and_removes_coins" classname="test_ekran_gry" time="0.054">
+		</testcase>
+		<testcase name="test_event_coin_and_hp_effects_are_applied_to_player" classname="test_ekran_gry" time="0.055">
+		</testcase>
+		<testcase name="test_negative_event_values_do_not_drop_hp_or_coins_below_zero" classname="test_ekran_gry" time="0.053">
+		</testcase>
+		<testcase name="test_status_event_is_saved_for_next_fight" classname="test_ekran_gry" time="0.055">
+		</testcase>
+		<testcase name="test_gollum_event_steals_one_inventory_item" classname="test_ekran_gry" time="0.056">
+		</testcase>
+		<testcase name="test_specific_loot_event_adds_expected_item" classname="test_ekran_gry" time="0.053">
+		</testcase>
+	</testsuite>
+	<testsuite id="1" name="test_character_data" package="tests/unit" timestamp="2026-06-07T20:20:33" hostname="localhost" tests="7" failures="0" errors="0" skipped="0" flaky="0" time="0.049">
+		<testcase name="test_all_characters_have_required_stats_perks_and_moves" classname="test_character_data" time="0.005">
+		</testcase>
+		<testcase name="test_character_combat_moves_have_complete_data" classname="test_character_data" time="0.004">
+		</testcase>
+		<testcase name="test_character_duplicate_does_not_modify_source_data" classname="test_character_data" time="0.004">
+		</testcase>
+		<testcase name="test_enemy_rewards_are_inside_configured_range" classname="test_character_data" time="0.005">
+		</testcase>
+		<testcase name="test_regular_and_elite_enemy_rolls_return_valid_enemy_data" classname="test_character_data" time="0.003">
+		</testcase>
+		<testcase name="test_enemy_definitions_have_valid_stats_rewards_and_loot_chances" classname="test_character_data" time="0.006">
+		</testcase>
+		<testcase name="test_enemy_moves_have_supported_status_effects" classname="test_character_data" time="0.005">
+		</testcase>
+	</testsuite>
+	<testsuite id="2" name="test_cykl_dnia" package="tests/unit" timestamp="2026-06-07T20:20:33" hostname="localhost" tests="5" failures="0" errors="0" skipped="0" flaky="0" time="0.033">
+		<testcase name="test_day_cycle_changes_every_eight_turns" classname="test_cykl_dnia" time="0.004">
+		</testcase>
+		<testcase name="test_day_cycle_wraps_back_to_morning" classname="test_cykl_dnia" time="0.003">
+		</testcase>
+		<testcase name="test_night_is_harder_and_gives_better_rewards_than_day" classname="test_cykl_dnia" time="0.004">
+		</testcase>
+		<testcase name="test_morning_is_easier_than_day" classname="test_cykl_dnia" time="0.003">
+		</testcase>
+		<testcase name="test_each_day_phase_has_name_difficulty_and_reward_multiplier" classname="test_cykl_dnia" time="0.005">
+		</testcase>
+	</testsuite>
+	<testsuite id="3" name="test_ekwipunek" package="tests/unit" timestamp="2026-06-07T20:20:33" hostname="localhost" tests="11" failures="0" errors="0" skipped="0" flaky="0" time="0.244">
+		<testcase name="test_add_known_item_and_reject_unknown_item" classname="test_ekwipunek" time="0.013">
+		</testcase>
+		<testcase name="test_item_catalog_contains_valid_types_rarities_values_and_effects" classname="test_ekwipunek" time="0.019">
+		</testcase>
+		<testcase name="test_inventory_capacity_is_limited_to_six_items" classname="test_ekwipunek" time="0.026">
+		</testcase>
+		<testcase name="test_equipped_weapon_and_armor_change_attack_and_defense_bonus" classname="test_ekwipunek" time="0.019">
+		</testcase>
+		<testcase name="test_equipping_same_item_twice_unequips_it" classname="test_ekwipunek" time="0.018">
+		</testcase>
+		<testcase name="test_dropping_equipped_item_clears_equipment_slot" classname="test_ekwipunek" time="0.019">
+		</testcase>
+		<testcase name="test_using_single_use_potion_removes_it_from_inventory_and_emits_signal" classname="test_ekwipunek" time="0.018">
+		</testcase>
+		<testcase name="test_gollum_removes_one_item_from_inventory" classname="test_ekwipunek" time="0.019">
+		</testcase>
+		<testcase name="test_gollum_prefers_not_equipped_item_when_possible" classname="test_ekwipunek" time="0.023">
+		</testcase>
+		<testcase name="test_loot_roll_returns_item_from_requested_rarity" classname="test_ekwipunek" time="0.018">
+		</testcase>
+		<testcase name="test_loot_roll_returns_empty_string_for_missing_rarity" classname="test_ekwipunek" time="0.019">
+		</testcase>
+	</testsuite>
+	<testsuite id="4" name="test_walka" package="tests/unit" timestamp="2026-06-07T20:20:34" hostname="localhost" tests="9" failures="0" errors="0" skipped="0" flaky="0" time="0.188">
+		<testcase name="test_damage_calculation_has_minimum_one_damage" classname="test_walka" time="0.011">
+		</testcase>
+		<testcase name="test_damage_calculation_uses_attack_and_enemy_defense" classname="test_walka" time="0.019">
+		</testcase>
+		<testcase name="test_damage_calculation_uses_enemy_defense_reduction" classname="test_walka" time="0.018">
+		</testcase>
+		<testcase name="test_poison_effect_deals_damage_and_loses_one_turn" classname="test_walka" time="0.019">
+		</testcase>
+		<testcase name="test_bleeding_effect_deals_damage_to_enemy_and_loses_one_turn" classname="test_walka" time="0.018">
+		</testcase>
+		<testcase name="test_combined_status_effects_stack_damage" classname="test_walka" time="0.019">
+		</testcase>
+		<testcase name="test_expired_status_effects_do_not_deal_damage" classname="test_walka" time="0.019">
+		</testcase>
+		<testcase name="test_reward_is_scaled_by_day_cycle_multiplier" classname="test_walka" time="0.020">
+		</testcase>
+		<testcase name="test_combat_end_hides_panel_and_emits_result" classname="test_walka" time="0.019">
+		</testcase>
+	</testsuite>
+	<testsuite id="5" name="test_wydarzenia" package="tests/unit" timestamp="2026-06-07T20:20:34" hostname="localhost" tests="7" failures="0" errors="0" skipped="0" flaky="0" time="0.145">
+		<testcase name="test_all_weighted_events_exist_in_event_table" classname="test_wydarzenia" time="0.011">
+		</testcase>
+		<testcase name="test_event_weights_are_positive" classname="test_wydarzenia" time="0.019">
+		</testcase>
+		<testcase name="test_events_have_valid_type_title_and_description" classname="test_wydarzenia" time="0.017">
+		</testcase>
+		<testcase name="test_random_event_returns_known_event_key" classname="test_wydarzenia" time="0.018">
+		</testcase>
+		<testcase name="test_event_description_for_coins_hp_status_gollum_and_loot" classname="test_wydarzenia" time="0.019">
+		</testcase>
+		<testcase name="test_negative_events_have_negative_or_harmful_effects" classname="test_wydarzenia" time="0.018">
+		</testcase>
+		<testcase name="test_ok_button_emits_selected_effect_and_clears_popup" classname="test_wydarzenia" time="0.019">
+		</testcase>
+	</testsuite>
+</testsuites>

@@ -1,7 +1,7 @@
 extends Node
 const POSTACIE = {
 	"Frodo": {
-		"rola": "Łotr",
+		"rola": "lotr",
 		"opis": "Hobbit z Shire. Zwinny i nieuchwytny, słaby fizycznie.",
 		"hp": 100,
 		"atak": 20,

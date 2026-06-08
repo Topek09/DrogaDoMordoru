@@ -10,9 +10,10 @@ config_version=5
 
 [application]
 
-config/name="gowno"
+config/name="Droga do Mordoru"
 run/main_scene="uid://bovi8wtgtrgng"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0.019289915, 0.16356221, 0.17519459, 1)
 
 [autoload]
 
