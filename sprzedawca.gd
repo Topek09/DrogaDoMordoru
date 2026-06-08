@@ -1,4 +1,3 @@
-# sprzedawca.gd
 extends Control
 
 signal sprzedawca_zamkniety(monety: int)
@@ -75,7 +74,7 @@ func zbuduj_popup():
 	var separator = HSeparator.new()
 	vbox.add_child(separator)
 
-	# --- KARTA: KUP ---
+	# KARTA KUP 
 	var label_kup = Label.new()
 	label_kup.text = "Kup przedmiot:"
 	label_kup.add_theme_font_size_override("font_size", 13)
@@ -88,7 +87,7 @@ func zbuduj_popup():
 	var sep2 = HSeparator.new()
 	vbox.add_child(sep2)
 
-	# --- KARTA: SPRZEDAJ ---
+	# KARTA SPRZEDAJ 
 	var label_sprzedaj = Label.new()
 	label_sprzedaj.text = "Sprzedaj przedmiot:"
 	label_sprzedaj.add_theme_font_size_override("font_size", 13)
@@ -109,7 +108,7 @@ func zbuduj_popup():
 	var btn_zamknij = Button.new()
 	btn_zamknij.text = "Zamknij sklep"
 	btn_zamknij.custom_minimum_size = Vector2(180, 40)
-	btn_zamknij.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	btn_zamknij.size_flags_horizontal = Control.SIZE_FILL
 	btn_zamknij.pressed.connect(_on_zamknij)
 	vbox.add_child(btn_zamknij)
 
@@ -172,11 +171,11 @@ func _on_kup(p: Dictionary, cena: int, btn: Button):
 		return
 	if not sys_ekw.dodaj_przedmiot(p["nazwa"]):
 		# ekwipunek pełny
-		btn.text = "Ekwip. pełny!"
+		btn.text = "Ekwipunek pełny!"
 		btn.disabled = true
 		return
 	monety_gracza -= cena
-	label_monety.text = "💰 Twoje monety: %d" % monety_gracza
+	label_monety.text = "Twoje monety: %d" % monety_gracza
 	btn.text = "Kupiono ✓"
 	btn.disabled = true
 
@@ -194,7 +193,7 @@ func _on_sprzedaj(p: Dictionary, cena: int, wiersz: HBoxContainer):
 			sys_ekw.aktualizuj_panel()
 			break
 	monety_gracza += cena
-	label_monety.text = "💰 Twoje monety: %d" % monety_gracza
+	label_monety.text = "Twoje monety: %d" % monety_gracza
 	wiersz.queue_free()
 
 func _on_zamknij():

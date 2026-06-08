@@ -1,11 +1,7 @@
-# ekwipunek.gd — nowy skrypt, dodaj jako węzeł Control do Ekran_Gry.tscn
 extends Control
 
 signal przedmiot_uzyty(przedmiot: Dictionary)
-
-# ================================================
 # DANE PRZEDMIOTÓW
-# ================================================
 const PRZEDMIOTY = {
 	# BRONIE
 	"Żądło": {
@@ -76,7 +72,7 @@ const PRZEDMIOTY = {
 	},
 	"Palantír": {
 		"typ": "artefakt", "rzadkosc": "epickie",
-		"opis": "Odkrywa typ następnych 3 pól", "wartosc": 80,
+		"opis": "Ładnie wygląda", "wartosc": 80,
 		"efekt": {"odkryj_pola": 3}, "jednorazowy": true
 	},
 }
@@ -88,9 +84,7 @@ const KOLORY_RZADKOSCI = {
 	"legendarne": Color(1.0, 0.6, 0.0),
 }
 
-# ================================================
 # STAN EKWIPUNKU
-# ================================================
 var ekwipunek: Array = []        # max 6 przedmiotów
 var wyposazony: Dictionary = {   # aktualnie założone
 	"bron": null,
@@ -104,9 +98,8 @@ var vbox_przedmioty: VBoxContainer
 var label_wyposazony: Label
 var walka_aktywna: bool = false   # czy pokazywać przyciski "użyj"
 
-# ================================================
 # BUDOWANIE UI
-# ================================================
+
 func _ready():
 	zbuduj_panel()
 
@@ -156,9 +149,8 @@ func zbuduj_panel():
 
 	aktualizuj_panel()
 
-# ================================================
 # AKTUALIZACJA PANELU
-# ================================================
+
 func aktualizuj_panel():
 	# wyczyść listę
 	for child in vbox_przedmioty.get_children():
@@ -261,9 +253,7 @@ func stworz_wiersz_przedmiotu(indeks: int) -> PanelContainer:
 
 	return panel
 
-# ================================================
 # AKCJE
-# ================================================
 func _on_zaloz(indeks: int):
 	var p = ekwipunek[indeks]
 	var slot = p["typ"]
@@ -289,7 +279,7 @@ func _on_wyrzuc(indeks: int):
 
 func dodaj_przedmiot(nazwa: String) -> bool:
 	if ekwipunek.size() >= MAX_EKWIPUNEK:
-		return false   # pełny ekwipunek
+		return false   # gdy pełny ekwipunek
 	if not PRZEDMIOTY.has(nazwa):
 		return false
 	var p = PRZEDMIOTY[nazwa].duplicate()
@@ -335,7 +325,7 @@ func usun_losowy_przedmiot() -> String:
 	
 	var indeks = -1
 	if niezalozone.is_empty():
-		# wszystko założone — kradnie losowy
+		# wszystko założone więc golum kradnie losowy
 		indeks = randi() % ekwipunek.size()
 	else:
 		indeks = niezalozone[randi() % niezalozone.size()]

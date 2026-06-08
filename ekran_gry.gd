@@ -1,30 +1,24 @@
-# game.gd — główna scena gry
 extends Node2D
 
-# ================================================
-# STAŁE PLANSZY (muszą być zgodne z board.gd)
-# ================================================
+
+# STAŁE ROZMIARY PLANSZY 
 const KOLUMNY = 15
 const WIERSZE = 10
 const ROZMIAR_POLA = 64
 const ODSTEP = 4
-
-# ================================================
 # STAN GRY
-# ================================================
-var sciezka: Array = []          # Vector2 — pozycje pól (z board.gd)
-var typy_pol: Array = []         # TypPola — typy pól (z board.gd)
+var sciezka: Array = []         
+var typy_pol: Array = []      
 var system_walki: Node
-var pozycja_gracza: int = 0      # indeks w sciezka[]
-var pionek: TextureRect            # wizualny pionek
+var pozycja_gracza: int = 0    
+var pionek: TextureRect         # tekstura pionka
 var monety: int = 20
 var tura: int = 1
 var postac: Dictionary = {}
-var hp: int = 0  # pobrane z postaci
+var hp: int = 0  
 var ostatni_checkpoint: int = 0
-var psyche: int = 0  # dodaj jeśli jeszcze nie masz
+var psyche: int = 0  
 var animacja_trwa: bool = false  # blokada przycisku podczas ruchu
-
 # UI
 var przycisk_kostki: Button
 var label_kostka: Label
@@ -33,9 +27,7 @@ var label_stats: Label
 var system_ekwipunku: Node
 var system_wydarzen: Node
 var system_sprzedawcy: Node
-# ================================================
 # INICJALIZACJA
-# ================================================
 func _ready():
 	randomize()
 	postac = CharacterData.pobierz_postac(GameState.wybrana_postac)  # ← z GameState
@@ -103,8 +95,7 @@ func rysuj_plansze():
 			lin.default_color = Color(0.2, 0.2, 0.2, 0.3)
 			var off = Vector2(ROZMIAR_POLA / 2.0, ROZMIAR_POLA / 2.0)
 			lin.add_point(pp + off)
-			lin.add_point(Vector2(sciezka[i+1].x*(ROZMIAR_POLA+ODSTEP),
-								  sciezka[i+1].y*(ROZMIAR_POLA+ODSTEP)) + off)
+			lin.add_point(Vector2(sciezka[i+1].x*(ROZMIAR_POLA+ODSTEP),sciezka[i+1].y*(ROZMIAR_POLA+ODSTEP)) + off)
 			add_child(lin)
 
 		var pole = TextureRect.new()
@@ -132,9 +123,7 @@ func rysuj_plansze():
 			lbl.size = Vector2(ROZMIAR_POLA - 4, ROZMIAR_POLA - 22)
 			add_child(lbl)
 
-# ================================================
 # UI
-# ================================================
 func stworz_ui():
 	var panel = PanelContainer.new()
 	panel.position = Vector2(10, WIERSZE * (ROZMIAR_POLA + ODSTEP) + 10)
@@ -144,7 +133,7 @@ func stworz_ui():
 	var vbox = VBoxContainer.new()
 	panel.add_child(vbox)
 
-	# górny rząd: stats + kostka
+	# górny rząd: staty i kostka
 	var hbox = HBoxContainer.new()
 	vbox.add_child(hbox)
 
@@ -177,9 +166,9 @@ func stworz_ui():
 	var wysokosc  = WIERSZE  * (ROZMIAR_POLA + ODSTEP) + 140 + 200  # +200 na walkę
 	DisplayServer.window_set_size(Vector2i(szerokosc, wysokosc))
 
-# ================================================
+
 # PIONEK
-# ================================================
+
 func stworz_pionek():
 	pionek = TextureRect.new()
 	pionek.size = Vector2(ROZMIAR_POLA - 10, ROZMIAR_POLA - 10)
@@ -210,7 +199,7 @@ func animuj_skok(cel_pos: Vector2):
 	tween.tween_property(pionek, "position:y", cel_pos.y, czas_skoku)\
 		.set_ease(Tween.EASE_IN_OUT)
 	
-	# łuk skoku — góra potem dół
+	# łuk skoku 
 	tween.tween_method(func(t: float):
 		var arc = sin(t * PI) * wysokosc_skoku
 		pionek.position.y = lerp(start_pos.y, cel_pos.y, t) - arc,
@@ -218,9 +207,8 @@ func animuj_skok(cel_pos: Vector2):
 	
 	await tween.finished
 
-# ================================================
 # RZUT KOSTKĄ I RUCH
-# ================================================
+
 func _on_rzut_kostka():
 	if animacja_trwa:
 		return
@@ -279,9 +267,8 @@ func podswietl_pole(indeks: int):
 	if node:
 		node.modulate = Color(1.5, 1.5, 0.5)   # złote podświetlenie
 
-# ================================================
 # AKTYWACJA POLA
-# ================================================
+
 func aktywuj_pole(indeks: int):
 	var typ = typy_pol[indeks]
 	aktualizuj_stats()
@@ -293,8 +280,8 @@ func aktywuj_pole(indeks: int):
 			var wrog = CharacterData.losuj_przeciwnika_zwyklego()
 			wrog["nazwa"] = ["Goblin","Ork"][randi() % 2]
 			var dane_gracza = postac.duplicate()
-			dane_gracza["hp"] = hp          # ← aktualne HP gracza, nie z chardata
-			dane_gracza["nazwa"] = postac.keys()[0]  # imię postaci
+			dane_gracza["hp"] = hp          #  aktualne HP gracza
+			dane_gracza["nazwa"] = postac.keys()[0] 
 			var pozycja_panelu = Vector2(0, WIERSZE * (ROZMIAR_POLA + ODSTEP) + 150)
 			var szerokosc = KOLUMNY * (ROZMIAR_POLA + ODSTEP)
 			system_ekwipunku.ustaw_tryb_walki(true)
@@ -356,7 +343,7 @@ func _on_walka_zakonczona(wynik: String):
 			get_tree().change_scene_to_file("res://KoniecGry.tscn")
 			return
 		else:
-			hp = max(10, system_walki.hp_gracz - 20)
+			hp = 67
 			monety = max(0, monety - 10)
 			cofnij_do_checkpointu()
 			label_info.text = "💔 Przegrałeś, pozostałe życia: %d/3" % (3 - GameState.stat_zgony)
@@ -376,9 +363,8 @@ func cofnij_do_checkpointu():
 			break
 	pozycja_gracza = ostatni_checkpoint
 	ustaw_pionek_na(pozycja_gracza)
-# ================================================
+
 # CHECKPOINT
-# ================================================
 var popup_checkpoint: PanelContainer
 
 func pokazz_popup_checkpoint():
@@ -445,7 +431,7 @@ func pokazz_popup_checkpoint():
 	hbox.add_theme_constant_override("separation", 10)
 	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	vbox.add_child(hbox)
-	#guzik przejscia dalej, pominięcie odpoczynku
+	#guzik przejscia dalej
 	var btn_dalej = Button.new()
 	btn_dalej.text = "Idź dalej →"
 	btn_dalej.custom_minimum_size = Vector2(160, 44)
@@ -481,8 +467,6 @@ func _on_checkpoint_odpoczynek(reg_hp: int, reg_psyche: int):
 		psyche = min(psyche + reg_psyche, postac["psyche"])
 		label_info.text = "🏕️  Odpoczynek: +%d HP, +%d Psyche. Tracisz następną turę." \
 			% [reg_hp, reg_psyche]
-
-	# tracisz turę — tura się liczy ale pionek się nie rusza
 	tura += 1
 	popup_checkpoint.queue_free()
 	popup_checkpoint = null
@@ -490,15 +474,15 @@ func _on_checkpoint_odpoczynek(reg_hp: int, reg_psyche: int):
 	przycisk_kostki.disabled = false
 
 func _on_checkpoint_hazard():
-	if monety < 10:
-		label_info.text = "💸 Za mało monet na hazard! (minimum 10)"
+	if monety < 20:
+		label_info.text = "💸 Za mało monet na hazard! (minimum 20)"
 		return
 
 	popup_checkpoint.queue_free()
 	popup_checkpoint = null
 
 	# rzut — 40% wygrywasz x2, 60% tracisz
-	var stawka = 10
+	var stawka = 20
 	if randf() < 0.4:
 		monety += stawka
 		label_info.text = "🎰 Hazard: WYGRAŁEŚ! +%d monet (teraz: %d)" % [stawka, monety]

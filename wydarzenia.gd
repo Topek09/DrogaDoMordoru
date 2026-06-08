@@ -1,4 +1,3 @@
-# wydarzenia.gd — nowy skrypt, dodaj jako węzeł Control do Ekran_Gry.tscn
 extends Control
 
 signal wydarzenie_zakonczone(efekty: Dictionary)
@@ -98,8 +97,6 @@ const WYDARZENIA = {
 		"typ": "pozytywne"
 	},
 }
-
-# wagi losowania — negatywne rzadsze niż pozytywne
 const WAGI = {
 	"nagroda_monety":    15,
 	"nagroda_loot":      10,
@@ -109,14 +106,13 @@ const WAGI = {
 	"pulapka_trucizna":  7,
 	"pulapka_monety":    7,
 	"npc_aragorn":       12,
-	"npc_gandalf_rada":  8,
 	"npc_handel":        8,
 	"npc_lembas":        5,
 }
 
-# ================================================
+
 # LOSOWANIE WYDARZENIA
-# ================================================
+
 func losuj_wydarzenie() -> String:
 	var suma = 0
 	for k in WAGI:
@@ -129,9 +125,9 @@ func losuj_wydarzenie() -> String:
 			return k
 	return "nagroda_monety"
 
-# ================================================
+
 # POKAZANIE POP-UPU
-# ================================================
+
 func pokaz_wydarzenie(klucz_wydarzenia: String, dane_gracza: Dictionary):
 	if popup:
 		popup.queue_free()
@@ -188,8 +184,7 @@ func pokaz_wydarzenie(klucz_wydarzenia: String, dane_gracza: Dictionary):
 	var btn = Button.new()
 	btn.text = "Rozumiem"
 	btn.custom_minimum_size = Vector2(160, 44)
-	btn.mouse_filter = Control.MOUSE_FILTER_STOP 
-	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER 
+	btn.size_flags_horizontal = Control.SIZE_FILL 
 	btn.pressed.connect(_on_ok.bind(w["efekt"]))
 	vbox.add_child(btn)
 
@@ -219,9 +214,9 @@ func opisz_efekt(efekt: Dictionary, gracz: Dictionary) -> String:
 		opis += "Otrzymujesz: %s!" % efekt["loot_konkretny"]
 	return opis.strip_edges()
 
-# ================================================
+
 # ZAMKNIĘCIE
-# ================================================
+
 func _on_ok(efekt: Dictionary):
 	popup.queue_free()
 	popup = null

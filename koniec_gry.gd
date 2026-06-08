@@ -1,8 +1,6 @@
-# koniec_gry.gd
 extends Control
 
 func _ready():
-	# pobierz dane z GameState
 	zbuduj_ui()
 
 func zbuduj_ui():
@@ -24,10 +22,10 @@ func zbuduj_ui():
 	# tytuł zależny od wyniku
 	var tytul = Label.new()
 	if GameState.wynik_gry == "wygrana":
-		tytul.text = "🏆 PIERŚCIEŃ ZNISZCZONY!"
+		tytul.text = "Ez win "
 		tytul.modulate = Color(1.0, 0.85, 0.1)
 	else:
-		tytul.text = "💀 POLEGŁEŚ W MROKU"
+		tytul.text = "Ale noobek"
 		tytul.modulate = Color(0.8, 0.2, 0.2)
 	tytul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tytul.add_theme_font_size_override("font_size", 36)
@@ -46,12 +44,12 @@ func zbuduj_ui():
 
 	# statystyki
 	var stats_data = [
-		["📍 Pola przebyte",     str(GameState.stat_pola)],
-		["⚔️  Walki stoczone",    str(GameState.stat_walki)],
-		["💀 Wrogów pokonanych", str(GameState.stat_wrogowie)],
-		["💰 Monety zebrane",    str(GameState.stat_monety)],
-		["🎲 Tury",              str(GameState.stat_tury)],
-		["💔 Razy pokonany",     str(GameState.stat_zgony)],
+		[" Pola przebyte",     str(GameState.stat_pola)],
+		["Walki stoczone",    str(GameState.stat_walki)],
+		[" Wrogów pokonanych", str(GameState.stat_wrogowie)],
+		["Monety zebrane",    str(GameState.stat_monety)],
+		["Tury",              str(GameState.stat_tury)],
+		["Ile Razy pokonany",     str(GameState.stat_zgony)],
 	]
 
 	var grid = GridContainer.new()

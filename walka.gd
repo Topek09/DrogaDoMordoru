@@ -1,35 +1,22 @@
-# walka.gd — osobny skrypt, dodaj jako węzeł do głównej sceny
 extends Control
-
-# ================================================
 # SYGNAŁY
-# ================================================
-signal walka_zakonczona(wynik: String)  # "wygrana" lub "przegrana"
-
-# ================================================
-# REFERENCJE DO UI (tworzone w kodzie)
-# ================================================
+signal walka_zakonczona(wynik: String)  
+# REFERENCJE DO UI 
 var panel_walki: PanelContainer
 var label_przeciwnik: Label
 var label_hp_przeciwnik: Label
 var label_hp_gracz: Label
 var label_log: Label
 var przyciski_ruchow: Array = []
-
-# ================================================
 # STAN WALKI
-# ================================================
 var gracz: Dictionary = {}
 var przeciwnik: Dictionary = {}
 var hp_gracz: int = 0
 var hp_przeciwnik: int = 0
-var efekty_gracza: Dictionary = {}   # {"zatrucie": 2, "tarcza": 1, ...}
+var efekty_gracza: Dictionary = {}  
 var efekty_wroga: Dictionary = {}
 var walka_aktywna: bool = false
-
-# ================================================
 # BUDOWANIE UI
-# ================================================
 func _ready():
 	# panel walki na dole ekranu
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -42,7 +29,7 @@ func _ready():
 	vbox.add_theme_constant_override("separation", 6)
 	panel_walki.add_child(vbox)
 
-	# --- nagłówek ---
+	#  nagłówek 
 	var hbox_top = HBoxContainer.new()
 	vbox.add_child(hbox_top)
 
@@ -59,14 +46,14 @@ func _ready():
 	label_hp_gracz.add_theme_font_size_override("font_size", 14)
 	vbox.add_child(label_hp_gracz)
 
-	# --- log walki ---
+	# log walki 
 	label_log = Label.new()
 	label_log.autowrap_mode = TextServer.AUTOWRAP_WORD
 	label_log.add_theme_font_size_override("font_size", 12)
 	label_log.custom_minimum_size = Vector2(0, 48)
 	vbox.add_child(label_log)
 
-	# --- przyciski ruchów bojowych ---
+	#  przyciski ruchów bojowych 
 	var hbox_ruchy = HBoxContainer.new()
 	hbox_ruchy.add_theme_constant_override("separation", 6)
 	vbox.add_child(hbox_ruchy)
@@ -79,9 +66,7 @@ func _ready():
 		hbox_ruchy.add_child(btn)
 		przyciski_ruchow.append(btn)
 
-# ================================================
 # ROZPOCZĘCIE WALKI
-# ================================================
 func rozpocznij_walke(dane_gracza: Dictionary, dane_przeciwnika: Dictionary, pozycja_panelu: Vector2, szerokosc: float):
 	gracz = dane_gracza
 	przeciwnik = dane_przeciwnika
@@ -107,9 +92,7 @@ func rozpocznij_walke(dane_gracza: Dictionary, dane_przeciwnika: Dictionary, poz
 	for ef in GameState.efekty_przed_walka:
 		efekty_gracza[ef] = GameState.efekty_przed_walka[ef]
 	GameState.efekty_przed_walka.clear()
-# ================================================
 # TURA GRACZA
-# ================================================
 func _on_ruch_bojowy(indeks: int):
 	if not walka_aktywna:
 		return
@@ -149,13 +132,12 @@ func _on_ruch_bojowy(indeks: int):
 		zakoncz_walke("wygrana")
 		return
 
-	# tura przeciwnika po krótkiej pauzie
+	# tura przeciwnika po krótkiej pauzie 
 	await get_tree().create_timer(0.8).timeout
 	tura_przeciwnika()
 
-# ================================================
 # TURA PRZECIWNIKA
-# ================================================
+
 func tura_przeciwnika():
 	if not walka_aktywna:
 		return
@@ -218,9 +200,9 @@ func tura_przeciwnika():
 	else:
 		ustaw_przyciski(true)
 
-# ================================================
-# EFEKTY STATUSU
-# ================================================
+
+# EFEKTY
+
 func zastosuj_efekty(efekty: Dictionary, na_graczu: bool):
 	var cel_nazwa = "Gracz" if na_graczu else przeciwnik.get("nazwa", "Wróg")
 
@@ -241,11 +223,16 @@ func zastosuj_efekty(efekty: Dictionary, na_graczu: bool):
 			hp_przeciwnik -= dmg
 		efekty["krwawienie"] -= 1
 		dodaj_log("🩸 Krwawienie: %s traci %d HP! (zostało %d tur)" % [cel_nazwa, dmg, efekty["krwawienie"]])
-
-# ================================================
+	if efekty.has("tarcza") and efekty["tarcza"]>0:
+		var dmg=0
+		if na_graczu:
+			hp_gracz-=dmg
+		else:
+			hp_przeciwnik-=dmg
+		efekty["tarcza"] -= 1
+		dodaj_log("Tarcza zablokowała atak")
 # POMOCNICZE
-# ================================================
-# w walka.gd — zmodyfikuj oblicz_obrazenia:
+
 func oblicz_obrazenia(baza: int, atak: int, obrona_wroga: int) -> int:
 	var bonus_ekwipunek = 0
 	# pobierz bonus z ekwipunku przez ekran_gry

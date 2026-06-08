@@ -1,4 +1,3 @@
-# cykl_dnia.gd — AutoLoad, dodaj w Project → Project Settings → AutoLoad jako "CyklDnia"
 extends Node
 
 enum Pora { RANEK, DZIEN, WIECZOR, NOC }
@@ -14,7 +13,7 @@ const NAZWY = {
 	Pora.NOC:     "🌙 Noc",
 }
 
-# mnożniki trudności — wpływają na obrażenia przeciwników
+# mnożniki trudności, to coś wpływa na obrażenia przeciwników
 const TRUDNOSC = {
 	Pora.RANEK:   0.8,   # łatwiej
 	Pora.DZIEN:   1.0,   # normalnie
@@ -22,7 +21,7 @@ const TRUDNOSC = {
 	Pora.NOC:     1.5,   # bardzo trudno
 }
 
-# mnożniki nagród — w nocy więcej ale trudniej
+# mnożniki nagród w nocy więcej ale trudniej
 const NAGRODY = {
 	Pora.RANEK:   0.8,
 	Pora.DZIEN:   1.0,

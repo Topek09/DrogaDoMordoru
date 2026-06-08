@@ -1,4 +1,3 @@
-# game_state.gd — dodaj jako AutoLoad pod nazwą "GameState"
 extends Node
 
 var wybrana_postac: String = "Aragorn"  # domyślna

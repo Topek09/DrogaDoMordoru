@@ -1,4 +1,3 @@
-  # character_data.gd — AutoLoad (Singleton) lub dołącz do głównej sceny
 extends Node
 const POSTACIE = {
 	"Frodo": {
@@ -24,7 +23,7 @@ const POSTACIE = {
 
 	"Gandalf": {
 		"rola": "Mag",
-		"opis": "Czarodziej Istari.",
+		"opis": "Czarodziej Istari. Czary mary na jakims smiesznym patyku i tyle",
 		"hp": 110,
 		"atak": 30,
 		"obrona": 5,
@@ -45,7 +44,7 @@ const POSTACIE = {
 
 	"Aragorn": {
 		"rola": "Tank",
-		"opis": "Król Gondoru. Wytrzymały wojownik z mieczem Andúril.",
+		"opis": "Król Gondoru. To cos jest op.",
 		"hp": 130,
 		"atak": 22,
 		"obrona": 20,
@@ -65,9 +64,7 @@ const POSTACIE = {
 	}
 }
 
-# ================================================
 # PRZECIWNICY ZWYKLI
-# ================================================
 const PRZECIWNICY = {
 	"Goblin": {
 		"typ": "zwykly",
@@ -75,7 +72,7 @@ const PRZECIWNICY = {
 		"hp": 35,
 		"atak": 10,
 		"obrona": 3,
-		"nagroda_monety": [5, 15],   # losowo między min-max
+		"nagroda_monety": [5, 15],  
 		"szansa_na_loot": 0.20,
 		"efekty": [],
 		"kolor": Color(0.3, 0.5, 0.1),
@@ -101,10 +98,7 @@ const PRZECIWNICY = {
 		]
 	}
 }
-
-# ================================================
 # PRZECIWNICY ELITARNI
-# ================================================
 const ELITARNI = {
 	"Smok": {
 		"typ": "elitarny",
@@ -114,7 +108,7 @@ const ELITARNI = {
 		"obrona": 18,
 		"nagroda_monety": [50, 100],
 		"szansa_na_loot": 0.70,
-		"efekty": ["zatrucie"],      # może aplikować przy ataku
+		"efekty": ["zatrucie"],    
 		"kolor": Color(0.8, 0.3, 0.0),
 		"ruchy": [
 			{"nazwa": "Zionięcie Ogniem", "obrazenia": 35, "efekt": "zatrucie"},
@@ -141,9 +135,7 @@ const ELITARNI = {
 	}
 }
 
-# ================================================
 # FUNKCJE POMOCNICZE
-# ================================================
 
 func losuj_przeciwnika_zwyklego() -> Dictionary:
 	var klucze = PRZECIWNICY.keys()

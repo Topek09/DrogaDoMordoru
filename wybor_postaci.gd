@@ -4,19 +4,19 @@ extends Control
 const POSTACIE_INFO = {
 	"Frodo": {
 		
-		"opis": "Zwinny i nieuchwytny.\n30% szansy na ominięcie walki.\nSzczęście hobbita na zdarzeniach.",
-		"hp": 80, "atak": 18, "obrona": 8, "psyche": 30,
+		"opis": "Może sb uciec, mało bije, cieżko nim przejsc gre ",
+		"hp": 100, "atak": 18, "obrona": 8, "psyche": 30,
 		"kolor": Color(0.4, 0.75, 0.2)
 	},
 	"Gandalf": {
 		
-		"opis": "Potężna magia, kruche ciało.\n+15 ataku przeciwko bossom.\nNeutralizuje negatywne zdarzenia.",
-		"hp": 70, "atak": 30, "obrona": 5, "psyche": 50,
+		"opis": "one tapuje gobliny, tarcza nie działa btw, zjarany czarodziej",
+		"hp": 110, "atak": 30, "obrona": 5, "psyche": 50,
 		"kolor": Color(0.9, 0.9, 0.3)
 	},
 	"Aragorn": {
 		
-		"opis": "Wytrzymały wojownik.\nPełna regeneracja HP na checkpointach.\nNie może zginąć od jednego ciosu.",
+		"opis": "OP syf, nawet nie trzeba umiejetnosci zeby nim przejsc",
 		"hp": 130, "atak": 22, "obrona": 20, "psyche": 35,
 		"kolor": Color(0.6, 0.35, 0.1)
 	}
@@ -106,7 +106,7 @@ func stworz_karte(nazwa: String) -> PanelContainer:
 
 	# statystyki
 	var stats = Label.new()
-	stats.text = "❤️  HP: %d\n⚔️  Atak: %d\n🛡️  Obrona: %d\n🧠 Psyche: %d" \
+	stats.text = "❤️  HP: %d\n⚔️  Atak: %d\n🛡️  Obrona: %d\n🧠 Sanity: %d " \
 		% [info["hp"], info["atak"], info["obrona"], info["psyche"]]
 	stats.add_theme_font_size_override("font_size", 13)
 	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -131,6 +131,5 @@ func stworz_karte(nazwa: String) -> PanelContainer:
 	return panel
 
 func _on_wybor_postaci(nazwa: String):
-	# zapisz wybór globalnie
 	GameState.wybrana_postac = nazwa
 	get_tree().change_scene_to_file("res://Ekran_Gry.tscn")
