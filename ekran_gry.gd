@@ -319,7 +319,7 @@ func aktywuj_pole(indeks: int):
 
 func aktualizuj_stats():
 	CyklDnia.aktualizuj(tura)
-	label_stats.text = "Tura: %d  %s  HP: %d/%d  Sanity: %d/%d  Monety: %d  Pole: %d/150" \
+	label_stats.text = "Tura: %d  %s  ❤: %d/%d  🧠: %d/%d  💰: %d  📌: %d/150" \
 		% [tura, CyklDnia.pobierz_nazwe(), hp, postac["hp"],
 		   psyche, postac["psyche"], monety, pozycja_gracza + 1]
 func stworz_system_walki():
@@ -465,7 +465,7 @@ func _on_checkpoint_odpoczynek(reg_hp: int, reg_psyche: int):
 	else:
 		hp = min(hp + reg_hp, postac["hp"])
 		psyche = min(psyche + reg_psyche, postac["psyche"])
-		label_info.text = "🏕️  Odpoczynek: +%d HP, +%d Psyche. Tracisz następną turę." \
+		label_info.text = "🏕️  Odpoczynek: +%d HP, +%d sanity. Tracisz następną turę." \
 			% [reg_hp, reg_psyche]
 	tura += 1
 	popup_checkpoint.queue_free()
